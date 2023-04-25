@@ -1,8 +1,8 @@
 ### TODO
 
 - llvm-to-smt
-  - directory_name/5.9/BPF_OR.smt2
-  - directory_name/5.9/BPF_OR_32.smt2
+  - directory_name/BPF_OR.smt2
+  - directory_name/BPF_OR_32.smt2
   - ...
 
 
