@@ -1,5 +1,11 @@
 ### TODO
 
+- llvm-to-smt
+  - directory_name/5.9/BPF_OR.smt2
+  - directory_name/5.9/BPF_OR_32.smt2
+  - ...
+
+
 - remove hardcodes 
   - Do not have "auto" expected as directory name in bpf_encodings/5.9.auto
 
