@@ -8,7 +8,7 @@
 
 - remove hardcodes 
   - Do not have "auto" expected as directory name in bpf_encodings/5.9.auto
-  - Overarching folder needed? 
+  - Overarching folder "bpf_encodings" needed or not?  
 
 
 - output of verification:
