@@ -1,4 +1,15 @@
-Welcome to the cav23-artifact wiki!
+### TODO
 
 - remove hardcodes 
   - Do not have "auto" expected as directory name in bpf_encodings/5.9.auto
+
+- output of verification:
+  - intermediate progress reports 
+```
+Verifying BPF_OR ... Done. Bound violated : u64, s64.
+Verifying BPF_XOR ... Done. Bound violated : u64.
+WF verification complete.
+------
+Table
+------
+```
