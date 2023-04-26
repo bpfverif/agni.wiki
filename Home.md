@@ -28,3 +28,16 @@ Table
   - e.g. 5.9, BPF_OR, bounds violated:  ['unsigned_32', 'signed_32'], but table says:
 
     `BPF_OR   |   ✘    |  ✘  |  ✘  |  ✘   |  ✓  |  ✓  |          22.22`
+
+- For synthesis output is: 
+```
+Synthesized BPF_OR_32 (u64). Instruction sequence: BPF_OR
+Synthesized BPF_XOR_32 (u64). Instruction sequence: BPF_XOR
+...
+Synthesized BPF_XOR_32 (u32). Instruction sequence: BPF_JLE, BPF_XOR
+```
+
+- Qemu:
+  - running 5.9
+  - contain an example of bpf_sub violation + some others
+  - make them read bounds violation
