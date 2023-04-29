@@ -1,4 +1,5 @@
 - MIT License
 - DOI
+- Functionality: 2 days SMT solver's heuristics
 - Fill in reusability section
 - Change VM so that it uses 2 cores
