@@ -1,0 +1,4 @@
+- MIT License
+- DOI
+- Fill in reusability section
+- Change VM so that it uses 2 cores
