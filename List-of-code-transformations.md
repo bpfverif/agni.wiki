@@ -110,7 +110,23 @@ void check_cond_jmp_op_BPF_JSGE(struct bpf_reg_state *dst_reg,
 
 ## By LLVM transformation passes:
 
-- [ForceFunctionEarlyExit](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/ForceFunctionEarlyExit)
-- [RemoveFunctionCalls](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/RemoveFunctionCalls)
+- [ForceFunctionEarlyExit](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/ForceFunctionEarlyExit), and [RemoveFunctionCalls](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/RemoveFunctionCalls)
+```
+sanitize_needed, sanitize_val_alu, can_skip_alu_sanitation, update_alu_sanitation_state
+```
+
+```
+        "verbose",
+        "verbose_invalid_scalar",
+        "verbose_linfo",
+        "print_verifier_state",
+        "print_liveness",
+        "print_verification_stats",
+        "bpf_verifier_log_write",
+        "bpf_vlog_reset",
+        "bpf_log",
+        "bpf_verifier_vlog",
+        "print_bpf_insn"
+```
 - [InlineFunctionCalls](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/InlineFunctionCalls)
 - [PromoteMemcpy](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/PromoteMemcpy)
