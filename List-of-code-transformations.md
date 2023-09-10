@@ -110,7 +110,7 @@ void check_cond_jmp_op_BPF_JSGE(struct bpf_reg_state *dst_reg,
 
 ## By LLVM transformation passes:
 
--[ForceFunctionEarlyExit](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/ForceFunctionEarlyExit)
+- [ForceFunctionEarlyExit](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/ForceFunctionEarlyExit)
 - [RemoveFunctionCalls](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/RemoveFunctionCalls)
 - [InlineFunctionCalls](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/InlineFunctionCalls)
 - [PromoteMemcpy](https://github.com/bpfverif/ebpf-range-analysis-verification-cav23/tree/main/llvm-to-smt/llvm-passes/PromoteMemcpy)
