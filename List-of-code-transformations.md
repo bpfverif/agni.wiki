@@ -9,11 +9,11 @@
 3. insert alu wrapper
 A function like so is injected for each alu bpf instruction: 
 ```
-void adjust_scalar_min_max_vals_wrapper_{}(struct bpf_reg_state *dst_reg,
+void adjust_scalar_min_max_vals_BPF_AND(struct bpf_reg_state *dst_reg,
 					struct bpf_reg_state *src_reg)
 {{
 	struct bpf_verifier_env env;
-	struct bpf_insn insn = BPF_ALU64_REG({}, BPF_REG_1, BPF_REG_2);
+	struct bpf_insn insn = BPF_ALU64_REG(BPF_AND, BPF_REG_1, BPF_REG_2);
 	dst_reg->type = SCALAR_VALUE;
 	src_reg->type = SCALAR_VALUE;
 
