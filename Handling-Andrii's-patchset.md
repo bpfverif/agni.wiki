@@ -1,4 +1,3 @@
-After digging a lot and trying out some implementations, I have hit a roadblock.
 This is my analysis of what I *think* is happening:
 
 #### Source of the issue
