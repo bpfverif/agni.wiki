@@ -93,11 +93,6 @@ the information in all the maps.
 ((select_value_bv == 0) ==>  load_bv == s2_bv)
 ```
 
-#### The issue with stores
-
-What do we do on a store though? Usually the only thing that we do on a store
-instruction is update the MemoryViewMap. We cannot conditionally update
-the memoryViewMap based on the result of the select. 
 
 
 
