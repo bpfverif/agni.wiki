@@ -14,7 +14,7 @@ python3 llvm-to-smt/generate_encodings.py \
 --outdir </path/to/results> \
 --kernbasedir </path/to/linux-6.8-source/> \
 --kernver 6.8 \
---commit <patch-commit-ish>
+--commit <patch-commit-ish> \
 --modular
 ```
 
