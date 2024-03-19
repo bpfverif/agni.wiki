@@ -18,21 +18,11 @@ python3 llvm-to-smt/generate_encodings.py \
 --modular
 ```
 
-7. Verify the prefix of all BPF operators
+7. Verify the prefix of all BPF operators, and verify the suffix (`reg_bounds_sync`). This is what we call `gen` verification. If verification fails, precondition the inputs to all abstract operators with the output of `reg_bounds_sync`. This is what we call `sro` verification. If both `gen` verification and `sro` verification fail, this script will proceed to synthesizing an eBPF program that manifests a bug in the verifier.
 ```
 python3 bpf-verification/src/bpf_alu_jmp_synthesis.py \
 --kernver 6.8 \
 --json_offset 3 \
 --encodings_path </path/to/results> \
 --res_path </path/to/results>
-```
-
-8. Verify the suffix of all operators:
-```
-python3 bpf-verification/src/bpf_alu_jmp_synthesis.py 
---kernver 6.8 \
---json_offset 3 \
---encodings_path </path/to/results> \
---res_path </path/to/results> \
---ver_set BPF_SYNC \
 ```
