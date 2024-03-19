@@ -7,7 +7,7 @@ We provide a patch that essentially removes this backwards edge and makes the ve
 1. Install Agni's [dependencies](https://github.com/bpfverif/agni?tab=readme-ov-file#dependencies), including python >= 3.9.
 1. Create a directory for results: `/path/to/results`
 1. Change directory: `cd agni`
-1. Generate SMT encodings for the prefix (everything except reg_bounds_sync) of all BPF operators. Also generate SMT encodings for the suffix (reg_bounds_sync) separately. 
+1. Generate SMT encodings for the prefix (everything except `reg_bounds_sync`) of all BPF operators. Also generate SMT encodings for the suffix (`reg_bounds_sync`) separately. 
 ```
 python3 llvm-to-smt/generate_encodings.py \
 --llvmdir </path/to/llvm-12> \
