@@ -1,0 +1,35 @@
+To run Agni on the latest kernel requires a preprocessing step: regs_refine_cond_op has a goto-label that introduces a backwards edge in the
+control-flow graph of the verifier, something that Agni does not support yet.
+[This patch](https://pastebin.com/K9wg817D) essentially removes this backwards edge and makes the verifier code a DAG, while keeping it functionally equivalent. To verify the range analysis in 6.8 and recreate our results, one can follow the following steps:
+ 
+1. Obtain the kernel sources for 6.8
+2. Apply patch [1] and commit it, obtain the commit-ish
+3. Clone agni from https://github.com/bpfverif/agni/
+4. Create a directory for results: /path/to/results
+5. Generate SMT encodings for (the prefix) of all BPF operators:
+```
+python3 agni/llvm-to-smt/generate_encodings.py \
+--llvmdir </path/to/lib/llvm-12> \
+--outdir </path/to/results> \
+--kernbasedir </path/to/linux-6.8/> \
+--kernver 6.8 \
+--modular \
+--commit <patch-commit-ish>
+```
+6. Verify the suffix (reg_bounds_sync) of all operators:
+```
+python3 agni/bpf-verification/src/bpf_alu_jmp_synthesis.py 
+--kernver 6.8 
+--json_offset 3 
+--encodings_path /path/to/results 
+--res_path /path/to/results
+--ver_set BPF_SYNC
+```
+7. Verify the prefix of all BPF operators
+```
+python3 agni/bpf-verification/src/bpf_alu_jmp_synthesis.py \
+--kernver 6.8 \
+--json_offset 3 \
+--encodings_path </path/to/results> \
+--res_path </path/to/results> \
+```
