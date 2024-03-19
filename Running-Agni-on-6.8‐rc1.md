@@ -3,7 +3,7 @@ We provide a patch that essentially removes this backwards edge and makes the ve
 
  
 1. Clone agni from https://github.com/bpfverif/agni/
-2. Install Agni's [dependencies](https://github.com/bpfverif/agni?tab=readme-ov-file#dependencies) first, including python >= 3.9.
+2. Install Agni's [dependencies](https://github.com/bpfverif/agni?tab=readme-ov-file#dependencies), including python >= 3.9.
 3. Obtain the kernel sources for 6.8
 4. Apply this [patch](https://pastebin.com/K9wg817D) and commit it, obtain the commit-ish
 5. Create a directory for results: /path/to/results
