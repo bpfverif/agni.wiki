@@ -30,9 +30,9 @@ python3 bpf-verification/src/bpf_alu_jmp_synthesis.py \
 8. Verify the suffix of all operators:
 ```
 python3 bpf-verification/src/bpf_alu_jmp_synthesis.py 
---kernver 6.8 
---json_offset 3 
---encodings_path /path/to/results 
---res_path /path/to/results
---ver_set BPF_SYNC
+--kernver 6.8 \
+--json_offset 3 \
+--encodings_path </path/to/results> \
+--res_path </path/to/results> \
+--ver_set BPF_SYNC \
 ```
