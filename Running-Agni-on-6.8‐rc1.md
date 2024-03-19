@@ -1,12 +1,13 @@
 To run Agni on the latest kernel requires a preprocessing step: [`regs_refine_cond_op`](https://elixir.bootlin.com/linux/v6.8/source/kernel/bpf/verifier.c#L14415) has a goto-label that introduces a backwards edge in the control-flow graph of the verifier, something that Agni does not support yet.
-We provide a patch that essentially removes this backwards edge and makes the verifier code a DAG, while keeping it functionally equivalent. To verify the range analysis in 6.8 and recreate our results (the verifier is sound), one can follow the following steps. Please install Agni's [dependencies](https://github.com/bpfverif/agni?tab=readme-ov-file#dependencies) first, including python >= 3.9.
+We provide a patch that essentially removes this backwards edge and makes the verifier code a DAG, while keeping it functionally equivalent. To verify the range analysis in 6.8 and recreate our results (the verifier is sound), one can follow the following steps.
 
  
-1. Obtain the kernel sources for 6.8
-2. Apply this [patch](https://pastebin.com/K9wg817D) and commit it, obtain the commit-ish
-3. Clone agni from https://github.com/bpfverif/agni/
-4. Create a directory for results: /path/to/results
-5. Generate SMT encodings for (the prefix) of all BPF operators:
+1. Clone agni from https://github.com/bpfverif/agni/
+2. Install Agni's [dependencies](https://github.com/bpfverif/agni?tab=readme-ov-file#dependencies) first, including python >= 3.9.
+3. Obtain the kernel sources for 6.8
+4. Apply this [patch](https://pastebin.com/K9wg817D) and commit it, obtain the commit-ish
+5. Create a directory for results: /path/to/results
+6. Generate SMT encodings for (the prefix) of all BPF operators:
 ```
 python3 agni/llvm-to-smt/generate_encodings.py \
 --llvmdir </path/to/llvm-12> \
@@ -17,7 +18,7 @@ python3 agni/llvm-to-smt/generate_encodings.py \
 --modular
 ```
 
-6. Verify the prefix of all BPF operators
+7. Verify the prefix of all BPF operators
 ```
 python3 agni/bpf-verification/src/bpf_alu_jmp_synthesis.py \
 --kernver 6.8 \
@@ -26,7 +27,7 @@ python3 agni/bpf-verification/src/bpf_alu_jmp_synthesis.py \
 --res_path </path/to/results> \
 ```
 
-7. Verify the suffix of all operators:
+8. Verify the suffix of all operators:
 ```
 python3 agni/bpf-verification/src/bpf_alu_jmp_synthesis.py 
 --kernver 6.8 
