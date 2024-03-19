@@ -9,7 +9,7 @@ We provide a patch that essentially removes this backwards edge and makes the ve
 1. Change directory: `cd agni`
 1. Generate SMT encodings for (the prefix) of all BPF operators:
 ```
-python3 agni/llvm-to-smt/generate_encodings.py \
+python3 llvm-to-smt/generate_encodings.py \
 --llvmdir </path/to/llvm-12> \
 --outdir </path/to/results> \
 --kernbasedir </path/to/linux-6.8-source/> \
@@ -20,7 +20,7 @@ python3 agni/llvm-to-smt/generate_encodings.py \
 
 7. Verify the prefix of all BPF operators
 ```
-python3 agni/bpf-verification/src/bpf_alu_jmp_synthesis.py \
+python3 bpf-verification/src/bpf_alu_jmp_synthesis.py \
 --kernver 6.8 \
 --json_offset 3 \
 --encodings_path </path/to/results> \
@@ -29,7 +29,7 @@ python3 agni/bpf-verification/src/bpf_alu_jmp_synthesis.py \
 
 8. Verify the suffix of all operators:
 ```
-python3 agni/bpf-verification/src/bpf_alu_jmp_synthesis.py 
+python3 bpf-verification/src/bpf_alu_jmp_synthesis.py 
 --kernver 6.8 
 --json_offset 3 
 --encodings_path /path/to/results 
