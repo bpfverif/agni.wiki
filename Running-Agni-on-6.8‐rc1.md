@@ -1,6 +1,5 @@
-To run Agni on the latest kernel requires a preprocessing step: regs_refine_cond_op has a goto-label that introduces a backwards edge in the
-control-flow graph of the verifier, something that Agni does not support yet.
-[This patch](https://pastebin.com/K9wg817D) essentially removes this backwards edge and makes the verifier code a DAG, while keeping it functionally equivalent. To verify the range analysis in 6.8 and recreate our results, one can follow the following steps:
+To run Agni on the latest kernel requires a preprocessing step: [`regs_refine_cond_op`](https://elixir.bootlin.com/linux/v6.8/source/kernel/bpf/verifier.c#L14415) has a goto-label that introduces a backwards edge in the control-flow graph of the verifier, something that Agni does not support yet.
+[This patch](https://pastebin.com/K9wg817D) essentially removes this backwards edge and makes the verifier code a DAG, while keeping it functionally equivalent. To verify the range analysis in 6.8 and recreate our results (the verifier is sound), one can follow the following steps:
  
 1. Obtain the kernel sources for 6.8
 2. Apply patch [1] and commit it, obtain the commit-ish
