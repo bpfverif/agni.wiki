@@ -10,6 +10,7 @@
   - Agni can always individually verify functions with the above signature.
 
 - Avoid memory manipulation, especially pointers. 
-  - Generally, it is best to avoid patterns that manipulate the things pointed-to by the `bpf_reg_state` pointers. This happens in patterns  like `swap(reg1, reg2)`. Of course, this makes the logic easier, but it also leads to really complex SMT code. For example, `is_scalar_branch_taken` does this, and LLVM emitted a complicated pattern which broke Agni, and needed to be fixed. 
+  - Generally, it is best to avoid patterns that manipulate the things pointed-to by the `bpf_reg_state` pointers. This happens in patterns  like `swap(reg1, reg2)`. Of course, this makes the logic easier, but it also leads to really complex SMT formulas, that increase verification time. 
+  - For example, `is_scalar_branch_taken` does this, and LLVM emitted a complicated pattern which broke Agni, and needed to be fixed. 
 
 
