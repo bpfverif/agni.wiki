@@ -2,6 +2,8 @@
 
 - Run a pass to delete unimportant members from `bpf_reg_state`, not related to scalar value tracking in the IR itself. Doing a `Delete-value-and-uses` pass might simplify the IR.
 
+- LLVM extract `adjust_scalar_min_max_vals` and `check_cond_jmp_op` first, then other passes later. 
+
 - Simplify BVTree logic. 
   - `bpf_reg_state` has been pretty stable, we can assume we will always have: `{..., var_off{.value, .mask}, smin_value, smax_value, umin_value, umin_mask, s32_min_value, s32_max_value, u32_min_value, u32_max_value, ...}`
   - when using opqaue pointers, indexing is done offsets into `bpf_reg_state`: e.g.
